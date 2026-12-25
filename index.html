@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TicketTrack™</title>
+<meta name="description" content="İzlediğin her film yırtılan bir bilet olur ve koleksiyonunda birikir.">
+<meta name="theme-color" content="#7d1a30">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TicketTrack">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" href="icons/splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3)" href="icons/splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" href="icons/splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" href="icons/splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3)" href="icons/splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)" href="icons/splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)" href="icons/splash-828x1792.png">
+<link rel="stylesheet" href="erdo-ui.css">
+<link rel="stylesheet" href="film.css">
+</head>
+<body>
+<div class="erdo-app" id="app">
+  <header class="e-top"><h1 class="e-title">TicketTrack<span class="e-reg">™</span></h1></header>
+
+  <section class="e-view" data-page="bilet">
+    <p class="count" id="count"></p>
+    <div class="tearline" aria-hidden="true"></div>
+    <div id="home"></div>
+  </section>
+
+  <section class="e-view" data-page="arsiv" hidden>
+    <div class="bar">
+      <label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg>
+        <input id="qArc" type="search" placeholder="Film ya da yönetmen" aria-label="Arşivde film ya da yönetmen ara" autocomplete="off" enterkeyhint="search"></label>
+      <button class="ib" id="fBtn" aria-label="Filtrele"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></button>
+      <button class="ib" id="rBtn" aria-label="Rastgele bir film seç"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4c5 0 5 10 10 10h4M3 17h4c1.500 0 2.600-.9 3.500-2.200M13.500 9.200C14.400 7.900 15.500 7 17 7h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg></button>
+    </div>
+    <div class="tearline" aria-hidden="true"></div>
+    <div id="arc"></div>
+  </section>
+
+  <nav class="e-tabs" aria-label="Sayfalar"><span class="e-ind" aria-hidden="true"></span>
+    <button data-tab="bilet">Biletler</button><button data-tab="arsiv">Arşiv</button>
+    <button class="nub" aria-label="Menüyü aç">›</button></nav>
+
+  <div class="lift no-swipe" id="open" role="dialog" aria-modal="true" aria-label="Bilet" hidden>
+    <button class="e-link done" id="done">Bitti</button>
+    <div class="stage" id="stage"></div>
+    <div class="info" id="info"></div>
+    <button class="deck" id="deck" aria-label="Biletlere dön"></button>
+  </div>
+
+  <div class="e-sheet" id="filter" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="fT">
+    <div class="e-sheet-head"><b id="fT">Filtrele</b><button class="e-link" id="fClear">Temizle</button></div>
+    <div class="opts" id="fEra" role="group" aria-label="Dönem"></div>
+    <div class="opts" id="fList" role="group" aria-label="Liste"></div>
+    <button class="e-btn" id="fGo" data-close></button>
+  </div>
+
+  <div class="e-sheet" id="backup" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="bT">
+    <div class="e-sheet-head"><b id="bT">Yedek</b><button class="e-link" data-close>Kapat</button></div>
+    <p class="e-muted">Biletlerin yalnızca bu cihazda durur. Yedeğini Notlar'a ya da kendine bir mesaja yapıştırıp sakla.</p>
+    <div class="e-row"><button class="e-btn" id="bCopy">Yedeği kopyala</button><button class="e-btn ghost" id="bFile" hidden>Dosyaya kaydet</button></div>
+    <label class="e-box" for="bIn">Geri yüklemek için yedeği buraya yapıştır<textarea id="bIn" rows="3" autocomplete="off" spellcheck="false" aria-describedby="bErr"></textarea></label>
+    <p class="err" id="bErr" aria-live="polite"></p>
+    <button class="e-btn ghost" id="bLoad">Geri yükle</button>
+    <p class="e-muted ver" id="bVer"></p>
+  </div>
+
+  <form class="e-sheet" id="add" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="aName">
+    <div class="e-sheet-head"><b id="aName">Film ekle</b><button type="button" class="e-link" data-close>Kapat</button></div>
+    <label class="e-box">Film adı<input id="aT" required maxlength="80" autocomplete="off"></label>
+    <div class="e-row"><label class="e-box">Yıl<input id="aY" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required></label>
+    <label class="e-box">Konu<select id="aG"></select></label></div>
+    <label class="e-box">Yönetmen<input id="aD" maxlength="80" autocomplete="off"></label>
+    <button class="e-btn">Ekle</button>
+  </form>
+
+  <div class="e-splash" id="splash" aria-hidden="true"><div><img src="icons/icon-512.png" alt=""><p class="e-title">TicketTrack<span class="e-reg">™</span></p></div></div>
+</div>
+<script src="erdo-ui.js"></script>
+<script src="icons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

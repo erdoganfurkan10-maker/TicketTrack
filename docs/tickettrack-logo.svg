@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="TicketTrack">
+<rect width="512" height="512" fill="#7d1a30"/>
+<rect x="74" y="84" width="364" height="344" fill="#93293f" stroke="#fff3ea" stroke-width="18"/>
+<g stroke="#23121a" stroke-width="18" stroke-linejoin="round" fill="#f6c33c">
+<path d="M154 34H358a20 20 0 0 1 20 20V288L347.5 318L317.0 286L286.5 318L256.0 286L225.5 318L195.0 286L164.5 318L134 288V54a20 20 0 0 1 20-20z"/><path d="M134 362L164.5 392L195.0 360L225.5 392L256.0 360L286.5 392L317.0 360L347.5 392L378 362V456a20 20 0 0 1-20 20H154a20 20 0 0 1-20-20z" transform="rotate(-5 256 418)"/></g>
+<g fill="#23121a"><path d="M162 108h90v31h-29v113h-32V139h-29z"/><path d="M260 108h90v31h-29v113h-32V139h-29z"/></g>
+</svg>
