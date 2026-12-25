@@ -1,5 +1,7 @@
 /* TicketTrack™ kişiliği: kadife zemin, renkli kâğıt biletler, kalın kontur */
-html,body{margin:0;height:100%}
+/* iPhone ana ekran kipi (SportTrack ve FoodTrack ile aynı): sayfa ekranın gerçek yüksekliğini ve zemin rengini alır,
+   yoksa altta durum çubuğu kadar beyaz şerit kalır. Sayfa kilitli: yalnızca .e-view kayar, başlık yerinden oynamaz. */
+html,body{margin:0;background:#7d1a30;height:100%;height:100vh;height:100lvh;overflow:hidden;overscroll-behavior:none}
 .erdo-app{--tink:#23121a;--edge:3px;--r:4px;
   --bg:#7d1a30;--surface:#93293f;--sunken:#651225;--fg:#fff3ea;--muted:#f3c3c0;--line:#fff3ea;--accent:#ffd54a;--accent-fg:#23121a;--shadow:rgba(40,0,12,.4);--peek:64px;--lap:18px}
 .erdo-app b{font-weight:700}
@@ -70,7 +72,7 @@ html,body{margin:0;height:100%}
 .info .e-row>*{flex:1 1 0}
 .e-btn{padding:12px 14px;min-height:52px;text-align:center;border-radius:14px}
 .e-btn.ghost{background:none}
-.deck{appearance:none;position:fixed;left:16px;right:16px;bottom:0;height:54px;padding:0;border:0;background:none;cursor:pointer;max-width:560px;margin:auto;animation:up .36s var(--ease) both}
+.deck{appearance:none;position:fixed;left:16px;right:16px;bottom:0;bottom:calc(100% - 100lvh);height:54px;padding:0;border:0;background:none;cursor:pointer;max-width:560px;margin:auto;animation:up .36s var(--ease) both}
 .deck i{position:absolute;left:0;right:0;height:60px;border:3px solid var(--tink);border-radius:16px 16px 0 0;background:var(--c)}
 @keyframes up{from{transform:translateY(60px)}}
 /* biletin arkası */

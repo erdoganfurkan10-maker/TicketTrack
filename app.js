@@ -1,5 +1,5 @@
 // TicketTrack™ uygulama mantığı. Arşiv: films.json. Kayıtlar yalnızca bu cihazda, localStorage'da durur.
-const VERSION = "1.0";
+const VERSION = "1.0.1";
 (async () => {
 const $ = id => document.getElementById(id), root = $("app"), esc = Erdo.esc, KEY = "tickettrack_v1", OLD = "filmtrack_v1"; // OLD: adı değişmeden önceki kayıtlar
 let FILMS;
@@ -300,5 +300,7 @@ $("qArc").addEventListener("input", typed(v => { qa = v; arc(); }));
 $("qArc").addEventListener("keydown", e => e.key === "Enter" && e.target.blur());
 
 home(); arc(); const nav = Erdo.app(root, { onShow: () => { fitAll(); stuck(); } });
+// klavye kapanınca iOS sayfayı yukarıda bırakabiliyor: yazma bitince başlık yerine dönsün
+root.addEventListener("focusout", () => setTimeout(() => { const a = document.activeElement; if (!(a && a.matches("input,textarea,select"))) window.scrollTo(0, 0); }, 80));
 Erdo.splash(root, 700); Erdo.pwa(root);
 })();

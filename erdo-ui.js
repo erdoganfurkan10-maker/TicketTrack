@@ -164,6 +164,7 @@
     ["gesturestart", "gesturechange"].forEach(t => root.addEventListener(t, e => { if (!e.target.closest(".zoom-ok")) e.preventDefault(); }, { passive: false }));
 
     new ResizeObserver(() => { syncHead(); sync(); }).observe(root);
+    if (head) new ResizeObserver(syncHead).observe(head, { box: "border-box" }); // iOS güvenli alanı açılıştan sonra verebiliyor: başlık büyürse içerik de insin
     syncHead(); show(cur);
     return { go, show, sync, get page() { return cur; } };
   }

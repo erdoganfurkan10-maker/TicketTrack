@@ -1,6 +1,6 @@
 // TicketTrack service worker: dosyaları önbellekte tutar, internetsiz açılışı sağlar.
 // Yeni sürüm yayınlarken CACHE sonundaki sayıyı artır: telefon "Yeni sürüm hazır" der.
-const PRE = "tickettrack-", CACHE = PRE + "v1";
+const PRE = "tickettrack-", CACHE = PRE + "v2";
 const SHELL = ["./", "index.html", "erdo-ui.css", "film.css", "erdo-ui.js", "icons.js", "app.js", "films.json", "manifest.webmanifest",
   "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png",
   ...["kagit", "baski", "zemin", "damga", "nokta", "nokta-ak", "yan", "bulut", "bulut-ak", "sprey", "sprey-ak"].map(t => `tex/${t}.webp`)];
